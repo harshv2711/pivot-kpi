@@ -42,11 +42,15 @@ name = "kpi-dashboard"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "django" },
     { name = "django-unfold" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "django-unfold", specifier = ">=0.80.2" }]
+requires-dist = [
+    { name = "django", specifier = ">=6.0.2" },
+    { name = "django-unfold", specifier = ">=0.80.2" },
+]
 
 [[package]]
 name = "sqlparse"
