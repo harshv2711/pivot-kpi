@@ -1,0 +1,8 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block branding %}
+<a href="{% url 'admin:index' %}" class="branding">
+  <img src="{% static 'images/kpi-logo.webp' %}" alt="Logo" style="height:32px; width:auto;">
+</a>
+{% endblock %}
