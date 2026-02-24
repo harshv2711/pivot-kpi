@@ -9,7 +9,7 @@ https://docs.djangoproject.com/en/6.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
-
+from django.templatetags.static import static
 from pathlib import Path
 import os
 
@@ -125,14 +125,32 @@ STATICFILES_DIRS = [
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 
 # Unfold theme settings
-
 UNFOLD = {
     "SITE_TITLE": "KPI Dashboard",
     "SITE_HEADER": "KPI Dashboard",
-
+    "SITE_URL": "/",
     "SITE_LOGO": {
         "light": lambda request: "https://pivotmkg.com/assets/images/Final_logo.png",
         "dark": lambda request: "https://pivotmkg.com/assets/images/Final_logo.png",
     },
-}
 
+    # ✅ THIS is what controls the purple in Unfold
+    "COLORS": {
+        "primary": {
+            "50":  "#F5F3FF",
+            "100": "#EDE9FE",
+            "200": "#DDD6FE",
+            "300": "#C4B5FD",
+            "400": "#A78BFA",
+            "500": "#8B5CF6",
+            "600": "#003c79",  # main purple
+            "700": "#6D28D9",
+            "800": "#5B21B6",
+            "900": "#4C1D95",
+            "950": "#2E1065",
+        }
+    },
+
+    # optional override css (only if you want extra tweaks)
+    "STYLES": [lambda request: static("css/admin-overrides.css")],
+}
